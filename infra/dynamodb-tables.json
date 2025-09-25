@@ -1,0 +1,37 @@
+{
+  "Resources": {
+    "ScoreCalculations": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "ScoreCalculations",
+        "AttributeDefinitions": [
+          { "AttributeName": "CalculationId", "AttributeType": "S" },
+          { "AttributeName": "ClientId", "AttributeType": "S" },
+          { "AttributeName": "CreatedAt", "AttributeType": "S" }
+        ],
+        "KeySchema": [ { "AttributeName": "CalculationId", "KeyType": "HASH" } ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "GSI1",
+            "KeySchema": [
+              { "AttributeName": "ClientId", "KeyType": "HASH" },
+              { "AttributeName": "CreatedAt", "KeyType": "RANGE" }
+            ],
+            "Projection": { "ProjectionType": "ALL" },
+            "ProvisionedThroughput": { "ReadCapacityUnits": 5, "WriteCapacityUnits": 5 }
+          }
+        ],
+        "BillingMode": "PAY_PER_REQUEST"
+      }
+    },
+    "ScoreRules": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "ScoreRules",
+        "AttributeDefinitions": [ { "AttributeName": "Key", "AttributeType": "S" } ],
+        "KeySchema": [ { "AttributeName": "Key", "KeyType": "HASH" } ],
+        "BillingMode": "PAY_PER_REQUEST"
+      }
+    }
+  }
+}
